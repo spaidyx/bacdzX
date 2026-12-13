@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DZ BAC × SPAIDY | جميع الشعب - بكالوريا الجزائر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #04050d;
+      --neon-cyan: #00e5ff;
+      --neon-pink: #ff1744;
+      --neon-purple: #3b82f6;
+      --neon-green: #00ff9d;
+      --neon-amber: #ffbe0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(255, 23, 68, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(0, 229, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(255, 23, 68, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(255, 23, 68, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    }
+    .cyber-panel {
+      background: rgba(9, 11, 24, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.08), inset 0 0 18px rgba(0, 229, 255, 0.04);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cyber-panel:hover {
+      border-color: rgba(0, 229, 255, 0.85);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.24), inset 0 0 15px rgba(0, 229, 255, 0.08);
+      transform: translateY(-3px);
+    }
+    .cyber-pink {
+      border-color: rgba(255, 23, 68, 0.38);
+      box-shadow: 0 0 25px rgba(255, 23, 68, 0.09);
+    }
+    .cyber-pink:hover {
+      border-color: rgba(255, 23, 68, 0.88);
+      box-shadow: 0 0 34px rgba(255, 23, 68, 0.28);
+    }
+    .cyber-green {
+      border-color: rgba(0, 255, 157, 0.38);
+      box-shadow: 0 0 25px rgba(0, 255, 157, 0.09);
+    }
+    .cyber-green:hover {
+      border-color: rgba(0, 255, 157, 0.88);
+      box-shadow: 0 0 34px rgba(0, 255, 157, 0.26);
+    }
+    .glow-cyan { text-shadow: 0 0 14px rgba(0, 229, 255, 0.85), 0 0 28px rgba(0, 229, 255, 0.4); }
+    .glow-pink { text-shadow: 0 0 14px rgba(255, 23, 68, 0.85), 0 0 28px rgba(255, 23, 68, 0.4); }
+    .glow-green { text-shadow: 0 0 14px rgba(0, 255, 157, 0.85); }
+    .btn-cyber {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 23, 68, 0.26));
+      border: 1px solid #00e5ff;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+      transition: all 0.22s ease;
+    }
+    .btn-cyber:hover {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.42), rgba(255, 23, 68, 0.42));
+      border-color: #ff1744;
+      box-shadow: 0 0 26px rgba(255, 23, 68, 0.55);
+    }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-box svg { width: 24px; height: 24px; stroke-width: 2; }
+
+    /* Hero Countdown Pulse Box */
+    .countdown-digit-box {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(6, 8, 18, 0.98));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(255, 23, 68, 0.18);
+    }
+    .ticker-fade {
+      animation: tickerPulse 0.55s ease;
+    }
+    @keyframes tickerPulse {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Liquid Timer Sphere */
+    .liquid-sphere {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 3px solid #00e5ff;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.42), inset 0 0 25px rgba(255, 23, 68, 0.25);
+      position: relative;
+      overflow: hidden;
+      background: rgba(4, 6, 16, 0.95);
+      margin: 0 auto;
+    }
+    .liquid-wave {
+      position: absolute;
+      left: -25%;
+      width: 150%;
+      height: 150%;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.82) 0%, rgba(255, 23, 68, 0.88) 100%);
+      border-radius: 42%;
+      transition: top 0.6s ease, margin-left 0.2s ease-out;
+      animation: waveSpin 6.5s linear infinite;
+    }
+    @keyframes waveSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Printable Arabic Exam Sheet */
+    .arabic-exam-paper {
+      font-family: 'Amiri', 'Cairo', serif;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 28px;
+      border-radius: 10px;
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #04050c; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#00e5ff, #ff1744); border-radius: 99px; }
+  </style>
+</head>
+<body class="p-3 sm:p-6">
+
+  <!-- AUTH OVERLAY -->
+  <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#030308]/95 backdrop-blur-2xl p-4">
+    <div class="cyber-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cyan-500/15 border border-cyan-400 flex items-center justify-center shadow-[0_0_30px_rgba(0,229,255,0.4)]">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 22 12 12 22 2 12 12 2" stroke="#00e5ff" fill="rgba(0,229,255,0.12)"/>
+          <polygon points="12 6 18 12 12 18 6 12 12 6" stroke="#ff1744" fill="rgba(255,23,68,0.2)"/>
+          <circle cx="12" cy="12" r="2" fill="#00e5ff"/>
+        </svg>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white glow-cyan mb-1">DZ BAC × SPAIDY</h1>
+      <p class="text-xs sm:text-sm text-rose-400 font-bold mb-6">منصة البكالوريا لجميع الشعب — الجزائر</p>
+
+      <div class="space-y-3 text-right">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">اسم المستخدم</label>
+          <input id="authUser" type="text" placeholder="مثال: Spaidy" class="w-full rounded-xl bg-slate-950/90 border border-cyan-500/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">اختر شعبتك في البكالوريا</label>
+          <select id="authStream" class="w-full rounded-xl bg-slate-950/90 border border-rose-500/50 px-4 py-2.5 text-sm text-cyan-200 font-bold focus:outline-none focus:border-rose-400">
+            <option value="sciences">شعبة علوم تجريبية</option>
+            <option value="math">شعبة رياضيات</option>
+            <option value="tech_math">شعبة تقني رياضي</option>
+            <option value="gestion">شعبة تسيير واقتصاد</option>
+            <option value="philo">شعبة آداب وفلسفة</option>
+            <option value="langues">شعبة لغات أجنبية</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">كلمة المرور</label>
+          <input id="authPass" type="password" placeholder="••••••••" class="w-full rounded-xl bg-slate-950/90 border border-cyan-500/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button onclick="loginUser()" class="btn-cyber w-full py-3 rounded-xl font-bold text-sm mt-2">دخول / إنشاء حساب جديد</button>
+        <button onclick="quickDemoLogin()" class="w-full py-2.5 rounded-xl border border-rose-500/50 text-rose-300 hover:bg-rose-500/15 text-xs font-bold transition">دخول تجريبي سريع (حساب محفوظ)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div id="appContainer" class="max-w-6xl mx-auto hidden">
+    <!-- TOP BAR -->
+    <header class="cyber-panel rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="icon-box bg-cyan-500/15 border border-cyan-400">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polygon points="12 2 22 12 12 22 2 12 12 2" stroke="#00e5ff" fill="rgba(0,229,255,0.12)"/>
+            <polygon points="12 6 18 12 12 18 6 12 12 6" stroke="#ff1744" fill="rgba(255,23,68,0.25)"/>
+            <circle cx="12" cy="12" r="2" fill="#00e5ff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black text-white glow-cyan">DZ BAC × SPAIDY</h1>
+            <span id="userRankBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-bold">رتبة: مبتدئ</span>
+            <span id="userBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/60 text-rose-300 font-bold">طالب بكالوريا</span>
+          </div>
+          <p id="headerSubtitle" class="text-xs text-slate-400 mt-0.5">مرحباً بك، جاهز لصناعة المجد في البكالوريا؟</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <select id="headerStreamSwitcher" onchange="switchStream(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/60 text-cyan-200 text-xs font-extrabold focus:outline-none">
+          <option value="sciences">شعبة علوم تجريبية</option>
+          <option value="math">شعبة رياضيات</option>
+          <option value="tech_math">شعبة تقني رياضي</option>
+          <option value="gestion">شعبة تسيير واقتصاد</option>
+          <option value="philo">شعبة آداب وفلسفة</option>
+          <option value="langues">شعبة لغات أجنبية</option>
+        </select>
+
+        <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="pointsDisplay">0</span> نقطة
+        </div>
+        <button onclick="claimDailyReward()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition">
+          +100 مكافأة يومية
+        </button>
+        <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs hover:text-white">خروج</button>
+      </div>
+    </header>
+
+    <!-- HERO MASSIVE BAC COUNTDOWN + ROTATING MOTIVATION & PAST RESULTS FEED -->
+    <section id="heroCountdownSection" class="cyber-panel cyber-pink rounded-3xl p-5 sm:p-7 mb-6 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+          <h2 class="text-base sm:text-xl font-black text-white glow-pink">العد التنازلي الرسمي لامتحان شهادة البكالوريا 2027</h2>
+        </div>
+        <span id="heroStreamTag" class="text-xs px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold">دورة جوان 2027 — شعبة علوم تجريبية</span>
+      </div>
+
+      <!-- BIG 4-BOX LIVE TIMER -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto mb-6 text-center">
+        <div class="countdown-digit-box rounded-2xl p-3 sm:p-5">
+          <span id="cdDays" class="text-2xl sm:text-5xl font-black text-cyan-300 glow-cyan block">---</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-bold mt-1 block">يوماً</span>
+        </div>
+        <div class="countdown-digit-box rounded-2xl p-3 sm:p-5">
+          <span id="cdHours" class="text-2xl sm:text-5xl font-black text-rose-400 glow-pink block">--</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-bold mt-1 block">ساعة</span>
+        </div>
+        <div class="countdown-digit-box rounded-2xl p-3 sm:p-5">
+          <span id="cdMinutes" class="text-2xl sm:text-5xl font-black text-blue-300 block">--</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-bold mt-1 block">دقيقة</span>
+        </div>
+        <div class="countdown-digit-box rounded-2xl p-3 sm:p-5">
+          <span id="cdSeconds" class="text-2xl sm:text-5xl font-black text-emerald-300 glow-green block">--</span>
+          <span class="text-[11px] sm:text-xs text-slate-400 font-bold mt-1 block">ثانية</span>
+        </div>
+      </div>
+
+      <!-- DYNAMIC ROTATING FEED: MOTIVATION + PAST BAC RESULTS + REAL STUDENT STORIES -->
+      <div class="rounded-2xl bg-slate-950/90 border border-cyan-500/35 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div id="dynamicFeedBox" class="space-y-1.5 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="feedBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400 text-rose-200 font-extrabold">تجربة متفوق وطني</span>
+            <span id="feedMeta" class="text-xs text-cyan-300 font-bold">معدل 19.14 / 20 — ولاية سطيف</span>
+          </div>
+          <p id="feedContent" class="text-xs sm:text-sm text-slate-100 leading-relaxed font-semibold">
+            «كنت أبدأ يومي بحل تمرينين في المواد الأساسية قبل الذهاب للثانوية، السر ليس في السهر بل في الاستمرارية وحل مواضيع البكالوريا السابقة بالحل النموذجي.»
+          </p>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center">
+          <button onclick="rotateMotivationFeed(-1)" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:border-cyan-400">السابق</button>
+          <button onclick="rotateMotivationFeed(1)" class="btn-cyber px-3.5 py-1.5 rounded-xl text-xs font-bold">التالي ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK BUTTON -->
+    <div id="backBar" class="hidden mb-4">
+      <button onclick="goHome()" class="btn-cyber px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l7-7-7-7"/></svg>
+        العودة إلى القائمة الرئيسية
+      </button>
+    </div>
+
+    <!-- HOME HUB GRID (12 SEPARATE BUTTONS) -->
+    <main id="homeHub">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 1. GOAL & TARGET AVERAGE -->
+        <button onclick="openView('goalView')" class="cyber-panel rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-cyan-500/15 border border-cyan-400 text-cyan-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">الهدف والمعدل والتخصصات</h2>
+            <p class="text-xs text-slate-400 mt-0.5">حدد معدلك المستهدف والتخصصات المتاحة لشعبتك</p>
+          </div>
+        </button>
+
+        <!-- 2. BAC AVERAGE CALCULATOR -->
+        <button onclick="openView('calcView')" class="cyber-panel cyber-green rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-emerald-500/15 border border-emerald-400 text-emerald-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">حاسبة معدل البكالوريا</h2>
+            <p class="text-xs text-slate-400 mt-0.5">احسب معدلك بمعاملات شعبتك الرسمية بدقة</p>
+          </div>
+        </button>
+
+        <!-- 3. TEACHERS & BAC YEAR -->
+        <button onclick="openView('teachersView')" class="cyber-panel cyber-pink rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-rose-500/15 border border-rose-400 text-rose-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">الأساتذة وسنوات البكالوريا</h2>
+            <p class="text-xs text-slate-400 mt-0.5">نخبة أساتذة الجزائر حسب شعبتك + تشخيص النقائص</p>
+          </div>
+        </button>
+
+        <!-- 4. DAILY & 30-DAY FINAL PLANNER -->
+        <button onclick="openView('plannerView')" class="cyber-panel cyber-green rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-teal-500/15 border border-teal-400 text-teal-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">المخطط اليومي وخطة 30 يوماً</h2>
+            <p class="text-xs text-slate-400 mt-0.5">تخطيط حسب يومياتك وتعبك + خطة المراجعة النهائية</p>
+          </div>
+        </button>
+
+        <!-- 5. LIQUID TIMER & THUNDER MODE -->
+        <button onclick="openView('timerView')" class="cyber-panel rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-blue-500/15 border border-blue-400 text-blue-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">مؤقت السائل + وضع ليلة الرعد</h2>
+            <p class="text-xs text-slate-400 mt-0.5">مؤقت فيزيائي + أصوات تركيز ومضاعفة النقاط</p>
+          </div>
+        </button>
+
+        <!-- 6. BAC EXAMS & DIRECT EDDIRASA SEARCH + PDF -->
+        <button onclick="openView('examsView')" class="cyber-panel cyber-pink rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-rose-500/15 border border-rose-400 text-rose-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">البكالوريات والملخصات PDF</h2>
+            <p class="text-xs text-slate-400 mt-0.5">مواضيع وحلول نموذجية لشعبتك على eddirasa + PDF</p>
+          </div>
+        </button>
+
+        <!-- 7. FLASHCARDS -->
+        <button onclick="openView('flashcardsView')" class="cyber-panel rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-amber-500/15 border border-amber-400 text-amber-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">بطاقات الحفظ السريع (Flashcards)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">تواريخ، مصطلحات، شريعة، وأقوال الفلاسفة</p>
+          </div>
+        </button>
+
+        <!-- 8. MISTAKE NOTEBOOK -->
+        <button onclick="openView('mistakesView')" class="cyber-panel cyber-pink rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-orange-500/15 border border-orange-400 text-orange-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">دفتر الأخطاء الشائعة</h2>
+            <p class="text-xs text-slate-400 mt-0.5">سجّل أفكار التمارين الصعبة وأخطاءك لتجنبها</p>
+          </div>
+        </button>
+
+        <!-- 9. MEMORY CAPSULE -->
+        <button onclick="openView('memoryView')" class="cyber-panel rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-sky-500/15 border border-sky-400 text-sky-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">مقر حفظ الذكرى (30 يوماً)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">وثّق إنجازك اليومي بصورة تُفتح بعد شهر كامل</p>
+          </div>
+        </button>
+
+        <!-- 10. ACHIEVEMENTS & RANKS -->
+        <button onclick="openView('achievementsView')" class="cyber-panel cyber-green rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-yellow-500/15 border border-yellow-400 text-yellow-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">الإنجازات والرتب التنافسية</h2>
+            <p class="text-xs text-slate-400 mt-0.5">ارتقِ من مبتدئ إلى أسطورة البكالوريا</p>
+          </div>
+        </button>
+
+        <!-- 11. STORE -->
+        <button onclick="openView('storeView')" class="cyber-panel cyber-pink rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-rose-500/15 border border-rose-400 text-rose-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">المتجر</h2>
+            <p class="text-xs text-slate-400 mt-0.5">اشترِ ألقاباً مميزة لتزيين حسابك</p>
+          </div>
+        </button>
+
+        <!-- 12. PROFILE & 50 BANNERS -->
+        <button onclick="openView('profileView')" class="cyber-panel rounded-2xl p-4 text-right flex items-center gap-3.5">
+          <div class="icon-box bg-indigo-500/15 border border-indigo-400 text-indigo-400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-white">الملف الشخصي (50 بانر)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">اختر بانر تخصصك الجامعي المفضل من 50 تخصصاً</p>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- ================= VIEW 1: GOAL & TARGET AVERAGE ================= -->
+    <section id="goalView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-cyan-300 mb-4">تحديد المعدل المستهدف والتخصصات الجامعية (<span id="goalStreamLabel">شعبة علوم تجريبية</span>)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div>
+            <label class="text-sm text-slate-300 block mb-2">المعدل المستهدف في البكالوريا: <span id="targetAvgVal" class="text-2xl font-black text-cyan-400">16.50</span> / 20</label>
+            <input id="targetAvgRange" type="range" min="10" max="19.5" step="0.25" value="16.5" oninput="updateGoalUI()" class="w-full accent-cyan-400" />
+            <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-cyan-500/20">
+              <p class="text-xs text-cyan-300 font-bold mb-2">التوزيع المثالي لساعات الدراسة حسب معاملات شعبتك:</p>
+              <ul id="goalDistributionList" class="text-xs text-slate-300 space-y-1.5"></ul>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-rose-500/30">
+            <h3 class="text-sm font-bold text-rose-300 mb-3">التخصصات الجامعية التي يفتحها هذا المعدل لشعبتك في الجزائر:</h3>
+            <div id="majorsByAvg" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: BAC AVERAGE CALCULATOR ================= -->
+    <section id="calcView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-emerald-300 mb-1">حاسبة معدل البكالوريا التفاعلية (<span id="calcStreamLabel">شعبة علوم تجريبية</span>)</h2>
+        <p class="text-xs text-slate-400 mb-5">أدخل نقاطك المتوقعة من 20 لحساب المعدل الفوري بمعاملات شعبتك الرسمية</p>
+        <div id="calcInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5"></div>
+        <div class="p-5 rounded-2xl bg-slate-950/90 border border-emerald-400/50 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-slate-400 block">معدلك التقديري في البكالوريا:</span>
+            <span id="calculatedAvg" class="text-3xl font-black text-emerald-400">15.00</span> <span class="text-sm text-slate-300">/ 20</span>
+            <p id="calculatedMention" class="text-xs text-cyan-300 font-bold mt-1">التقدير: جيد</p>
+          </div>
+          <div id="calcMajorsList" class="flex flex-wrap gap-1.5 max-w-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: TEACHERS & BAC YEAR ================= -->
+    <section id="teachersView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-rose-400 mb-4">تشخيص عام البكالوريا والنقائص</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">عامك في البكالوريا:</label>
+            <select id="bacYearSelect" onchange="toggleRepeaterBox()" class="w-full rounded-xl bg-slate-900 border border-rose-500/30 px-3 py-2.5 text-sm text-white">
+              <option value="1">العام الأول (نظامي)</option>
+              <option value="2">العام الثاني (معيد / حر)</option>
+              <option value="3">العام الثالث فأكثر (تركيز مكثف على النقائص)</option>
+            </select>
+          </div>
+          <div id="repeaterBox" class="md:col-span-2 hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/40 space-y-2">
+            <p class="text-xs font-bold text-rose-300">خطة الإنقاذ للمعيدين والأحرار: حدد المواد التي تعاني فيها من نقص:</p>
+            <div id="weakSubjectsCheckboxes" class="flex flex-wrap gap-2 text-xs"></div>
+            <div>
+              <label class="text-[11px] text-slate-300 block mb-1">ارفع صورة كشف نقاط البكالوريا السابقة لتحليلها:</label>
+              <input type="file" accept="image/*" onchange="previewTranscript(event)" class="text-xs text-slate-400" />
+              <img id="transcriptPreview" class="hidden mt-2 max-h-32 rounded-lg border border-rose-400" />
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-extrabold text-cyan-300 mt-6 mb-3">اختر أساتذتك المفضلين في الجزائر (<span id="teachersStreamLabel">شعبة علوم تجريبية</span>):</h3>
+        <div id="teachersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <button onclick="saveTeachers()" class="btn-cyber mt-5 px-6 py-2.5 rounded-xl text-sm font-bold">حفظ اختيارات الأساتذة</button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: PLANNER & 30-DAY SPRINT ================= -->
+    <section id="plannerView" class="sub-view hidden space-y-5">
+      <div class="cyber-panel rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-black text-teal-300">مولد المخطط اليومي وخطة الـ 30 يوماً الأخيرة</h2>
+          <button onclick="generate30DaySprint()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 text-xs font-bold hover:bg-rose-500/30">
+            تفعيل خطة الطوارئ (30 يوماً شاملة)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">طبيعة يومك اليوم:</label>
+            <select id="dayType" class="w-full rounded-xl bg-slate-900 border border-teal-500/30 px-3 py-2 text-xs text-white">
+              <option value="free">يوم فارغ تماماً (عطلة / دراسة منزلية)</option>
+              <option value="school">ثانوية / معهد دروس خصوصية</option>
+              <option value="work">عمل / شركة</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">وقت الخروج (عمل/معهد):</label>
+            <input id="outStart" type="time" value="08:00" class="w-full rounded-xl bg-slate-900 border border-teal-500/30 px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">وقت العودة للمنزل:</label>
+            <input id="outEnd" type="time" value="16:00" class="w-full rounded-xl bg-slate-900 border border-teal-500/30 px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">مستوى تعبك الحالي:</label>
+            <select id="fatigueLevel" class="w-full rounded-xl bg-slate-900 border border-teal-500/30 px-3 py-2 text-xs text-white">
+              <option value="low">نشيط جداً (طاقة عالية)</option>
+              <option value="medium">تعب متوسط</option>
+              <option value="high">مرهق جداً (تركيز خفيف ومراجعة)</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="generateDailyPlan()" class="btn-cyber px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">توليد مخطط اليوم بالدروس والأساتذة</button>
+
+        <div id="dailyTasksList" class="mt-5 space-y-3"></div>
+        <div id="sprint30Box" class="hidden mt-6 p-4 rounded-2xl bg-slate-950/90 border border-rose-500/40">
+          <h3 class="text-sm font-black text-rose-300 mb-3">خطة المراجعة النهائية (30 يوماً — تشمل أيام Bac Blanc):</h3>
+          <div id="sprint30Grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[320px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: LIQUID TIMER & THUNDER MODE ================= -->
+    <section id="timerView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6 text-center max-w-xl mx-auto">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-blue-300">مؤقت السائل الفيزيائي</h2>
+          <button onclick="toggleThunderMode()" id="thunderBtn" class="px-3 py-1 rounded-full bg-slate-800 border border-amber-400/50 text-amber-300 text-xs font-bold">
+            وضع ليلة الرعد (2X نقاط): مغلق
+          </button>
+        </div>
+        <p class="text-xs text-slate-400 mb-5">حرّك هاتفك أو المؤشر ليتفاعل السائل فيزيائياً ويفرغ تدريجياً بانتهاء الوقت</p>
+
+        <div class="liquid-sphere mb-5" id="liquidSphere">
+          <div id="liquidWave" class="liquid-wave" style="top: 0%;"></div>
+          <div class="relative z-10 h-full flex flex-col items-center justify-center">
+            <span id="timerClock" class="text-4xl font-black text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">60:00</span>
+            <span id="timerStatus" class="text-xs text-cyan-200 font-bold mt-1">جاهز للتركيز</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-2 mb-4 flex-wrap">
+          <button onclick="setTimerMinutes(30)" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-cyan-500/30 text-xs hover:border-cyan-400">30 دقيقة</button>
+          <button onclick="setTimerMinutes(60)" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-cyan-500/30 text-xs hover:border-cyan-400">ساعة (60د)</button>
+          <button onclick="setTimerMinutes(90)" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-cyan-500/30 text-xs hover:border-cyan-400">ساعة ونصف</button>
+          <button onclick="setTimerMinutes(120)" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-cyan-500/30 text-xs hover:border-cyan-400">ساعتان (120د)</button>
+        </div>
+
+        <div class="flex justify-center gap-3 mb-4">
+          <button onclick="startLiquidTimer()" class="btn-cyber px-6 py-2.5 rounded-xl text-sm font-bold">بدء الجلسة</button>
+          <button onclick="pauseLiquidTimer()" class="px-5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-sm font-bold">إيقاف مؤقت</button>
+          <button onclick="resetLiquidTimer()" class="px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-sm font-bold">إعادة</button>
+        </div>
+
+        <div class="flex justify-center gap-2 mb-4">
+          <button onclick="toggleFocusSound()" id="soundBtn" class="px-4 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 text-xs font-bold">
+            تشغيل ضوضاء التركيز الهادئة (Brown Noise)
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-blue-500/30 text-xs text-slate-300">
+          إجمالي ساعات الدراسة المسجلة: <span id="totalStudiedHours" class="text-cyan-400 font-black text-base">0.0</span> ساعة
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 6: BAC EXAMS & DIRECT EDDIRASA SEARCH + ARABIC PDF ================= -->
+    <section id="examsView" class="sub-view hidden space-y-5">
+      <div class="cyber-panel rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-black text-rose-400">بنك البكالوريات الرسمية والملخصات (<span id="examsStreamLabel">شعبة علوم تجريبية</span>)</h2>
+            <p class="text-xs text-slate-400">روابط بحث مباشر للموضوع والحل النموذجي لكل سنة ومادة على eddirasa + معاينة وتحميل نماذج عربية PDF</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="btn-cyber px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              + رفع ملف PDF من جهازك
+              <input type="file" accept="application/pdf" onchange="openLocalPdf(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- SUBJECT TABS -->
+        <div id="examSubjectTabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- SELECTED SUBJECT CONTENT -->
+        <div id="examSubjectContent" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+        <!-- BUILT-IN ARABIC EXAM & SOLUTION READER + PDF EXPORT -->
+        <div id="arabicDocBox" class="hidden mt-6 p-4 rounded-2xl bg-slate-950 border border-cyan-400">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="arabicDocTitle" class="text-sm font-bold text-cyan-300">معاينة الوثيقة الرسمية</span>
+            <div class="flex gap-2">
+              <button onclick="downloadCurrentArabicPdf()" class="btn-cyber px-4 py-1.5 rounded-lg text-xs font-bold">تحميل هذه الوثيقة كـ PDF عربي</button>
+              <button onclick="document.getElementById('arabicDocBox').classList.add('hidden')" class="text-xs px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">إغلاق</button>
+            </div>
+          </div>
+          <div id="arabicPaperRender" class="arabic-exam-paper max-h-[540px] overflow-y-auto"></div>
+        </div>
+
+        <!-- LOCAL PDF VIEWER -->
+        <div id="pdfViewerBox" class="hidden mt-6 p-4 rounded-2xl bg-slate-950 border border-rose-400">
+          <div class="flex items-center justify-between mb-2">
+            <span id="pdfViewerTitle" class="text-sm font-bold text-rose-300">عارض ملفات PDF المحلية</span>
+            <button onclick="document.getElementById('pdfViewerBox').classList.add('hidden')" class="text-xs px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">إغلاق</button>
+          </div>
+          <iframe id="pdfFrame" class="w-full h-[520px] rounded-xl bg-white"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 7: FLASHCARDS ================= -->
+    <section id="flashcardsView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6 max-w-2xl mx-auto text-center">
+        <h2 class="text-xl font-black text-amber-300 mb-1">بطاقات المراجعة السريعة (Flashcards)</h2>
+        <p class="text-xs text-slate-400 mb-5">اضغط على البطاقة لقلبها ومعرفة الإجابة النموذجية</p>
+
+        <div class="flex justify-center gap-2 mb-5 flex-wrap">
+          <button onclick="filterFlashcards('all')" class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-xs font-bold">الكل</button>
+          <button onclick="filterFlashcards('hist')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">تاريخ وجغرافيا</button>
+          <button onclick="filterFlashcards('islamic')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">علوم إسلامية</button>
+          <button onclick="filterFlashcards('science')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">علوم وتقني</button>
+          <button onclick="filterFlashcards('philo')" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs">أقوال الفلاسفة</button>
+        </div>
+
+        <div onclick="flipCard()" class="cursor-pointer p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border-2 border-amber-400/60 min-h-[210px] flex flex-col items-center justify-center shadow-[0_0_25px_rgba(255,190,11,0.15)]">
+          <span id="fcCategory" class="text-xs px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold mb-3">التاريخ</span>
+          <p id="fcText" class="text-base sm:text-lg font-extrabold text-white leading-relaxed">متى تأسست هيئة الأمم المتحدة؟</p>
+          <span class="text-[11px] text-slate-400 mt-4">(اضغط لقلب البطاقة)</span>
+        </div>
+
+        <div class="flex justify-center gap-3 mt-5">
+          <button onclick="nextFlashcard(false)" class="px-5 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 text-xs font-bold">أعدها لاحقاً</button>
+          <button onclick="nextFlashcard(true)" class="btn-cyber px-5 py-2 rounded-xl text-xs font-bold">حفظتها ✓ (+10 نقاط)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 8: MISTAKE NOTEBOOK ================= -->
+    <section id="mistakesView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-orange-400 mb-1">دفتر الأخطاء الشائعة وأفكار البكالوريا</h2>
+        <p class="text-xs text-slate-400 mb-4">دوّن كل فكرة جديدة أو خطأ وقعت فيه أثناء حل البكالوريات لتراجعه ليلة الامتحان</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+          <select id="mistakeSub" class="rounded-xl bg-slate-900 border border-orange-500/30 px-3 py-2 text-xs text-white"></select>
+          <input id="mistakeText" type="text" placeholder="اكتب الخطأ أو الفكرة الذهبية هنا..." class="sm:col-span-2 rounded-xl bg-slate-900 border border-orange-500/30 px-4 py-2 text-xs text-white" />
+          <button onclick="addMistake()" class="btn-cyber py-2 rounded-xl text-xs font-bold">+ إضافة للدفتر</button>
+        </div>
+
+        <div id="mistakesList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 9: MEMORY CAPSULE ================= -->
+    <section id="memoryView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-sky-300 mb-1">مقر حفظ الذكرى (كبسولة 30 يوماً)</h2>
+        <p class="text-xs text-slate-400 mb-4">التقط صورة لمكتبك أو ملخصاتك اليوم؛ تُقفل الصور في الكبسولة وتُفتح تلقائياً بعد إتمام 30 يوماً من الدراسة!</p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <input id="memoryCaption" type="text" placeholder="اكتب ذكرى اليوم (مثال: أنهيت وحدة تركيب البروتين)..." class="flex-1 min-w-[220px] rounded-xl bg-slate-900 border border-sky-500/30 px-4 py-2 text-xs text-white" />
+          <label class="btn-cyber px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+            التقاط / رفع صورة اليوم
+            <input type="file" accept="image/*" capture="environment" onchange="addMemoryPhoto(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div id="memoryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 10: ACHIEVEMENTS & RANKS ================= -->
+    <section id="achievementsView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <h2 class="text-xl font-black text-amber-300 mb-4">الإنجازات والرتب التنافسية</h2>
+        <div id="achievementsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 11: STORE ================= -->
+    <section id="storeView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-black text-rose-400">المتجر</h2>
+          <span class="text-xs text-amber-300 font-bold">رصيدك: <span id="storePoints">0</span> نقطة</span>
+        </div>
+        <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 12: PROFILE & 50 BANNERS ================= -->
+    <section id="profileView" class="sub-view hidden">
+      <div class="cyber-panel rounded-2xl p-6">
+        <div id="activeBannerCard" class="rounded-2xl p-6 mb-6 bg-gradient-to-r from-cyan-900/60 via-blue-900/60 to-rose-900/60 border border-cyan-400 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-bold" id="profileEquippedTitle">طالب بكالوريا طموح</span>
+            <h2 class="text-2xl font-black text-white mt-2" id="profileName">Spaidy</h2>
+            <p class="text-sm text-cyan-200 mt-0.5">التخصص المستهدف: <span id="profileBannerName" class="font-bold">الطب البشري</span></p>
+          </div>
+          <div class="text-left">
+            <p class="text-xs text-slate-300">المعدل المستهدف: <span id="profileTargetAvg" class="font-black text-cyan-300">16.50</span></p>
+            <p class="text-xs text-slate-300">ساعات الدراسة: <span id="profileHours" class="font-black text-rose-300">0.0</span> سا</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-extrabold text-white">اختر بانر تخصصك المفضل (50 تخصصاً جامعياً في الجزائر):</h3>
+          <input id="bannerSearch" type="text" oninput="renderBanners()" placeholder="ابحث عن تخصص (طب، إعلام آلي، حقوق، تجارة...)" class="rounded-xl bg-slate-900 border border-cyan-500/30 px-3 py-1.5 text-xs text-white" />
+        </div>
+        <div id="bannersGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-[420px] overflow-y-auto p-1"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ==================== MOTIVATION & PAST BAC EXPERIENCES FEED ====================
+    const MOTIVATION_FEED = [
+      { badge: 'تجربة متفوق وطني', meta: 'معدل 19.14 / 20 — ولاية سطيف', text: '«كنت أبدأ يومي بحل تمرينين في المواد الأساسية قبل الذهاب للثانوية، السر ليس في السهر بل في الاستمرارية وحل مواضيع البكالوريا السابقة بالحل النموذجي.»' },
+      { badge: 'قصة نجاح معيد', meta: 'من 09.80 إلى 17.45 / 20 — ولاية وهران', text: '«في عامي الثاني ركزت على المواد ذات المعامل العالي وخصصت دفتراً لتدوين أخطائي، فقفز معدلي بأكثر من 7 نقاط!»' },
+      { badge: 'مفتاح التفوق في البكالوريا', meta: 'استراتيجية المعاملات العليا لجميع الشعب', text: '«التركيز على المواد المميزة لشعبتك (معامل 5 و 6 و 7) يمنحك أكثر من نصف نقاط النجاح ويفتح لك أبواب المدارس العليا الوطنية.»' },
+      { badge: 'نصيحة ذهبية', meta: 'منهجية الإجابة النموذجية', text: '«لا تحفظ النصوص الجاهزة دون فهم؛ ادرس التصحيح الوزاري الرسمي لتعرف الكلمات المفتاحية التي يبحث عنها المصحح.»' },
+      { badge: 'تجربة طالب حر', meta: 'معدل 16.85 / 20 — مع العمل الجزئي', text: '«كنت أدرس ساعتين فقط بتركيز تام يومياً، مع الالتزام بمخطط أسبوعي صارم وحل 10 مواضيع بكالوريا كاملة في كل مادة.»' }
+    ];
+    let feedIndex = 0;
+
+    function rotateMotivationFeed(step = 1) {
+      feedIndex = (feedIndex + step + MOTIVATION_FEED.length) % MOTIVATION_FEED.length;
+      const item = MOTIVATION_FEED[feedIndex];
+      const box = document.getElementById('dynamicFeedBox');
+      box.classList.remove('ticker-fade');
+      void box.offsetWidth;
+      box.classList.add('ticker-fade');
+      document.getElementById('feedBadge').textContent = item.badge;
+      document.getElementById('feedMeta').textContent = item.meta;
+      document.getElementById('feedContent').textContent = item.text;
+    }
+    setInterval(() => rotateMotivationFeed(1), 8500);
+
+    // ==================== LIVE BAC COUNTDOWN ====================
+    function updateLiveBacCountdown() {
+      const target = new Date('2027-06-13T08:00:00');
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      document.getElementById('cdDays').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('cdHours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = Math.floor((diff / (1000 * 60)) % 60).toString().padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+    }
+    setInterval(updateLiveBacCountdown, 1000);
+
+    // ==================== SUBJECTS BANK & ALL 6 ALGERIAN BAC STREAMS ====================
+    const ALL_SUBJECTS = {
+      science: {
+        id: 'science', name: 'علوم الطبيعة والحياة', searchQuery: 'علوم الطبيعة والحياة',
+        teachers: ['أ. أيوب العمدة', 'أ. شاوش', 'أ. مصطفى بن خريف', 'أ. طلحي', 'أ. خضراوي'],
+        lessons: ['تركيب البروتين (الاستنساخ والترجمة)', 'العلاقة بين بنية ووظيفة البروتين', 'النشاط الإنزيمي للبروتينات', 'المناعة (الدفاع عن الذات)', 'الاتصال العصبي', 'التحويل الطاقوي'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #0284c7;padding-bottom:8px;">الملخص الشامل في علوم الطبيعة والحياة</h2><p><strong>• الاستنساخ:</strong> في النواة بتدخل ARN بوليميراز لتركيب ARNm.<br><strong>• الترجمة:</strong> في الهيولى بتدخل الريبوزوم و ARNt وإنزيمات التنشيط + ATP.<br><strong>• البنية الفراغية:</strong> تستقر بروابط كيميائية (جسور كبريتية، شاردية، هيدروجينية، وجذور كارهة للماء).</p>`,
+        sampleExamHtml: `<h3>تمرين نموذجي في علوم الطبيعة والحياة:</h3><p>اشرح في نص علمي كيف تضمن آليات الاستنساخ والترجمة تركيب بروتين ذي بنية فراغية وظيفية.</p><hr><p style="color:#065f46;"><strong>التصحيح:</strong> دقة نسخ المعلومة الوراثية إلى ARNm ثم ترجمتها إلى تتابع محدد للأحماض الأمينية يسمح بانطواء السلسلة ونشأة الروابط في مواضع محددة.</p>`
+      },
+      math: {
+        id: 'math', name: 'الرياضيات', searchQuery: 'الرياضيات',
+        teachers: ['أ. نور الدين', 'أ. جوفر', 'أ. بوعلام', 'أ. عبد الباسط', 'أ. سفيان ط'],
+        lessons: ['النهايات والاشتقاقية', 'الدوال الأسية واللوغاريتمية', 'المتتاليات العددية والبرهان بالتراجع', 'الأعداد المركبة والتحويلات', 'الاحتمالات والعد', 'الحساب التكاملي و الموافقات'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #db2777;padding-bottom:8px;">ملخص القوانين الذهبية في الرياضيات</h2><p>• lim(x→+∞) e^x / x^n = +∞ | lim(x→0) (e^x - 1)/x = 1<br>• المتتالية الحسابية: u_n = u_p + (n-p)r | الهندسية: v_n = v_p × q^(n-p).</p>`,
+        sampleExamHtml: `<h3>تمرين نموذجي في المتتاليات:</h3><p>u_0 = 1 و u_(n+1) = (1/3)u_n + 2. برهن بالتراجع أن u_n &lt; 3.</p><hr><p style="color:#065f46;"><strong>الحل:</strong> من أجل n=0 محققة، وبضرب u_n &lt; 3 في 1/3 وإضافة 2 نجد u_(n+1) &lt; 3.</p>`
+      },
+      physics: {
+        id: 'physics', name: 'العلوم الفيزيائية', searchQuery: 'العلوم الفيزيائية',
+        teachers: ['أ. شعلال', 'أ. مولاي عمر', 'أ. زدون', 'أ. ترير', 'أ. بن سالم'],
+        lessons: ['المتابعة الزمنية لتحول كيميائي', 'التحولات النووية', 'الظواهر الكهربائية (RC و RL)', 'الأحماض والأسس', 'الميكانيك (القذيفة والأقمار)', 'الأسترة'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #7c3aed;padding-bottom:8px;">ملخص قوانين الفيزياء والكيمياء</h2><p>• ثابت الزمن RC: τ = R×C | ثابت الزمن RL: τ = L/R | قانون التناقص الإشعاعي: N(t) = N_0 e^(-λt).</p>`,
+        sampleExamHtml: `<h3>تمرين في الظواهر الكهربائية:</h3><p>دارة RC حيث R=100Ω و τ=0.2s. احسب C.</p><hr><p style="color:#065f46;"><strong>الحل:</strong> C = τ / R = 0.2 / 100 = 2 mF.</p>`
+      },
+      tech_genie: {
+        id: 'tech_genie', name: 'التكنولوجيا (هندسة مدنية/كهربائية/ميكانيكية/طرائق)', searchQuery: 'تكنولوجيا تقني رياضي',
+        teachers: ['أ. بن عمارة (هـ. كهربائية)', 'أ. قادة (هـ. مدنية)', 'أ. مرزوق (هـ. ميكانيكية)', 'أ. كمال (هـ. الطرائق)'],
+        lessons: ['المنطق التعاقبي والقلابات / المحركات', 'مقاومة المواد والانحناء البسيط', 'التحليل الوظيفي والرسومات التعريفية', 'الديناميكا الحرارية والكيمياء العضوية'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #0284c7;padding-bottom:8px;">ملخص التكنولوجيا — شعبة تقني رياضي</h2><p>• يشمل المحاور الأساسية للتخصصات الأربعة: الدارات المنطقية والمحركات، حساب الإجهادات، التوافقات، والتفاعلات العضوية.</p>`,
+        sampleExamHtml: `<h3>نموذج تطبيقي في التكنولوجيا (تقني رياضي):</h3><p>دراسة نظام آلي وحساب الاستطاعة والمردود وفق دفتر الشروط الوزاري.</p>`
+      },
+      compta: {
+        id: 'compta', name: 'التسيير المحاسبي والمالي', searchQuery: 'التسيير المحاسبي والمالي',
+        teachers: ['أ. عبد الكريم', 'أ. حفيظ', 'أ. سفيان محاسبة', 'أ. نبيل'],
+        lessons: ['أعمال نهاية السنة (الاهتلاكات والمؤونات)', 'إعداد الكشوف المالية (الميزانية وحساب النتائج)', 'تحليل الاستغلال الوظيفي والتفاضلي', 'التكاليف الكلية والمحاسبة التحليلية', 'اختيار المشاريع الاستثمارية'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #10b981;padding-bottom:8px;">ملخص التسيير المحاسبي والمالي — شعبة تسيير واقتصاد</h2><p>• الاهتلاك الخطي: A_n = M_0 / N | خسارة القيمة: PV = VNC - PVN | حساب 681 مخصصات الاهتلاكات والمؤونات.</p>`,
+        sampleExamHtml: `<h3>تمرين نموذجي في أعمال نهاية السنة:</h3><p>تسجيل قسط الاهتلاك السنوي لآلة صناعية قيمتها 500,000 دج لمدة 5 سنوات.</p><hr><p style="color:#065f46;"><strong>الحل:</strong> قسط الاهتلاك السنوي = 500,000 / 5 = 100,000 دج (من حـ/ 681 إلى حـ/ 2815).</p>`
+      },
+      eco: {
+        id: 'eco', name: 'الاقتصاد والمناجمنت', searchQuery: 'الاقتصاد والمناجمنت',
+        teachers: ['أ. أمين اقتصاد', 'أ. بوعلام مناجمنت', 'أ. عادل'],
+        lessons: ['النقود والأسواق والأسعار', 'النظام المصرفي والتجارة الخارجية', 'الصرف والتضخم والبطالة', 'القيادة والاتصال والرقابة في المؤسسة'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #f59e0b;padding-bottom:8px;">ملخص الاقتصاد والمناجمنت</h2><p>• التضخم: ارتفاع مستمر وملموس في المستوى العام للأسعار نتيجة اختلال التوازن بين الكتلة النقدية وحجم السلع والخدمات.</p>`,
+        sampleExamHtml: `<h3>سؤال نموذجي في الاقتصاد:</h3><p>اذكر أسباب التضخم وآثاره الاقتصادية.</p>`
+      },
+      droit: {
+        id: 'droit', name: 'القانون', searchQuery: 'القانون تسيير واقتصاد',
+        teachers: ['أ. كريمة قانون', 'أ. مراد'],
+        lessons: ['عقد البيع وعقد الشركة', 'شركات التضامن والمساهمة', 'علاقات العمل الفردية والجماعية', 'الميزانية العامة للدولة والضرائب'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #6366f1;padding-bottom:8px;">ملخص مادة القانون — تسيير واقتصاد</h2><p>• عقد العمل: اتفاق يلتزم بموجبه العامل بوضع نشاطه المهني تحت إشراف وتوجيه المستخدم مقابل أجر.</p>`,
+        sampleExamHtml: `<h3>سؤال تطبيقي في القانون:</h3><p>ميّز بين شركة التضامن وشركة المساهمة من حيث المسؤولية ورأس المال.</p>`
+      },
+      arabic: {
+        id: 'arabic', name: 'اللغة العربية وآدابها', searchQuery: 'اللغة العربية',
+        teachers: ['أ. حيقون أسامة', 'أ. مبروك بوبكر', 'أ. خالد حماش', 'أ. بوعزيز'],
+        lessons: ['عصر الضعف والانحطاط', 'شعر المنفى والالتزام', 'القضية الفلسطينية والثورة الجزائرية', 'ظاهرة الحزن والرمز', 'المقال والنثر الحديث', 'البناء اللغوي والتقويم النقدي'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #d97706;padding-bottom:8px;">ملخص البناء الفكري واللغوي في اللغة العربية</h2><p>• <strong>الالتزام:</strong> تسخير الأديب قلمه لمعالجة قضايا أمته السياسية والاجتماعية بصدق.<br>• <strong>إعراب الجمل:</strong> خبر، حال، نعت، مفعول به، مضاف إليه.</p>`,
+        sampleExamHtml: `<h3>نموذج في البناء اللغوي:</h3><p>استخرج الصورة البيانية في «ابتسم الفجر للحرية»: استعارة مكنية للتشخيص.</p>`
+      },
+      french: {
+        id: 'french', name: 'اللغة الفرنسية', searchQuery: 'اللغة الفرنسية',
+        teachers: ['أ. منصوري', 'أ. سالي', 'أ. ناصري', 'أ. بوزيد'],
+        lessons: ['Le texte historique', 'Le texte argumentatif', 'L’appel', 'Compte rendu objectif et critique'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #0284c7;padding-bottom:8px;">ملخص اللغة الفرنسية (Compte Rendu)</h2><p dir="ltr" style="text-align:left;">Ce texte historique / argumentatif intitulé « ... », écrit par [Auteur], traite du thème de...</p>`,
+        sampleExamHtml: `<h3>نموذج إجابة في اللغة الفرنسية:</h3><p dir="ltr" style="text-align:left;">Visée communicative: Informer, témoigner ou convaincre le lecteur.</p>`
+      },
+      english: {
+        id: 'english', name: 'اللغة الإنجليزية', searchQuery: 'اللغة الإنجليزية',
+        teachers: ['أ. ناصري', 'أ. منصوري', 'أ. عبد الرحمان', 'أ. إيمان'],
+        lessons: ['Ethics in Business', 'Safety First', 'Astronomy', 'Ancient Civilizations', 'Education in the World'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #059669;padding-bottom:8px;">ملخص قواعد اللغة الإنجليزية</h2><p dir="ltr" style="text-align:left;">Providing that + Present Simple → Future Simple | I wish + Past Simple / Past Perfect.</p>`,
+        sampleExamHtml: `<h3>نموذج قواعد الإنجليزية:</h3><p dir="ltr" style="text-align:left;">Corrupt officials <u>should be punished</u>.</p>`
+      },
+      lang3: {
+        id: 'lang3', name: 'اللغة الأجنبية الثالثة (إسبانية / ألمانية / إيطالية)', searchQuery: 'اللغة الإسبانية الألمانية الإيطالية',
+        teachers: ['أ. سارة (إسبانية)', 'أ. كريم (ألمانية)', 'أ. أمينة (إيطالية)'],
+        lessons: ['فهم النص والتعابير الاصطلاحية', 'تصريف الأفعال والأزمنة المركبة', 'القواعد اللغوية والتحويل', 'الوضعية الإدماجية (Expresión escrita)'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #ec4899;padding-bottom:8px;">ملخص اللغة الأجنبية الثالثة (لغات أجنبية)</h2><p>• قواعد التصريف، الروابط المنطقية، ومنهجية كتابة فقرة متكاملة حول محاور البرنامج.</p>`,
+        sampleExamHtml: `<h3>نموذج تطبيقي في اللغة الثالثة:</h3><p>تحليل نص حول الثقافة والمجتمع مع الإجابة على أسئلة الفهم والقواعد.</p>`
+      },
+      islamic: {
+        id: 'islamic', name: 'العلوم الإسلامية', searchQuery: 'العلوم الإسلامية',
+        teachers: ['أ. بوسعادي', 'أ. شمس الدين', 'أ. بن شنوف'],
+        lessons: ['العقيدة الإسلامية', 'وسائل القرآن في تثبيت العقيدة', 'مقاصد الشريعة الإسلامية', 'الربا وأحكامه', 'مصادر التشريع الإسلامي'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #0d9488;padding-bottom:8px;">ملخص العلوم الإسلامية</h2><p><strong>ترتيب الضروريات الخمس:</strong> 1. حفظ الدين 2. حفظ النفس 3. حفظ العقل 4. حفظ النسل 5. حفظ المال.</p>`,
+        sampleExamHtml: `<h3>تمرين نموذجي في الشريعة:</h3><p>المقصد الشرعي من تحريم الزنا هو حفظ النسل (مقصد ضروري).</p>`
+      },
+      histgeo: {
+        id: 'histgeo', name: 'التاريخ والجغرافيا', searchQuery: 'التاريخ والجغرافيا',
+        teachers: ['أ. بورنان', 'أ. محمودي عادل', 'أ. قسوم'],
+        lessons: ['الحرب الباردة', 'الثورة التحريرية الكبرى 1954-1962', 'التقدم والتخلف', 'القوى الاقتصادية الكبرى'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #ea580c;padding-bottom:8px;">ملخص التاريخ والجغرافيا</h2><p>• 24 أكتوبر 1945: هيئة الأمم المتحدة | 20 أوت 1956: مؤتمر الصومام | 05 جويلية 1962: الاستقلال.</p>`,
+        sampleExamHtml: `<h3>سؤال مقالي في التاريخ:</h3><p>أهداف مشروع مارشال: ربط الاقتصاد الأوروبي بالأمريكي ومحاربة المد الشيوعي.</p>`
+      },
+      philo: {
+        id: 'philo', name: 'الفلسفة', searchQuery: 'الفلسفة',
+        teachers: ['أ. خليل سعيداني', 'أ. حماش', 'أ. هواري'],
+        lessons: ['الإحساس والإدراك / اللغة والفكر', 'الشعور بالأنا والغير / الحرية والمسؤولية', 'فلسفة الرياضيات والبيولوجيا', 'الأنظمة الاقتصادية والسياسية', 'الشغل والعدالة الاجتماعية'],
+        summaryHtml: `<h2 style="text-align:center;border-bottom:2px solid #4f46e5;padding-bottom:8px;">ملخص المقالات الفلسفية وأقوال الفلاسفة</h2><p>• <strong>ديكارت:</strong> «أنا أفكر إذن أنا موجود».<br>• <strong>هيغل:</strong> «إننا نفكر داخل الكلمات».</p>`,
+        sampleExamHtml: `<h3>مخطط مقالة جدلية في الفلسفة:</h3><p>طرح المشكلة ← الأطروحة ← نقيض الأطروحة ← التركيب ← حل المشكلة.</p>`
+      }
+    };
+
+    const STREAMS_CONFIG = {
+      sciences: {
+        label: 'شعبة علوم تجريبية',
+        subjects: [
+          { id: 'science', coef: 6 }, { id: 'math', coef: 5 }, { id: 'physics', coef: 5 },
+          { id: 'arabic', coef: 3 }, { id: 'french', coef: 2 }, { id: 'english', coef: 2 },
+          { id: 'islamic', coef: 2 }, { id: 'histgeo', coef: 2 }, { id: 'philo', coef: 2 }
+        ],
+        distribution: [
+          '• علوم الطبيعة والحياة (معامل 6): 30% من وقتك',
+          '• الرياضيات (معامل 5) + الفيزياء (معامل 5): 44%',
+          '• العربية (3) + الفرنسية (2) + الإنجليزية (2): 16%',
+          '• الإسلامية (2) + التاريخ والجغرافيا (2) + الفلسفة (2): 10%'
+        ],
+        majorsHigh: ['الطب البشري', 'المدرسة العليا للذكاء الاصطناعي (ENSIA)', 'المدرسة العليا للإعلام الآلي (ESI)', 'الصيدلة', 'جراحة الأسنان'],
+        majorsMid: ['هندسة البترول والغاز', 'البيوتكنولوجيا', 'المدارس العليا للأساتذة (ENS)', 'الطب البيطري', 'الهندسة المعمارية']
+      },
+      math: {
+        label: 'شعبة رياضيات',
+        subjects: [
+          { id: 'math', coef: 7 }, { id: 'physics', coef: 6 }, { id: 'arabic', coef: 3 },
+          { id: 'science', coef: 2 }, { id: 'french', coef: 2 }, { id: 'english', coef: 2 },
+          { id: 'islamic', coef: 2 }, { id: 'histgeo', coef: 2 }, { id: 'philo', coef: 2 }
+        ],
+        distribution: [
+          '• الرياضيات (معامل 7): 35% من وقتك',
+          '• العلوم الفيزيائية (معامل 6): 30% من وقتك',
+          '• العربية (3) + العلوم (2) + اللغات (4): 22%',
+          '• الإسلامية (2) + التاريخ والجغرافيا (2) + الفلسفة (2): 13%'
+        ],
+        majorsHigh: ['المدرسة العليا للرياضيات (NHSM)', 'المدرسة العليا للذكاء الاصطناعي (ENSIA)', 'المدرسة العليا للإعلام الآلي (ESI)', 'المدرسة المتعددة التقنيات (ENP)', 'الطب البشري'],
+        majorsMid: ['هندسة الطيران', 'الأمن السيبراني', 'المدارس العليا للأساتذة (ENS)', 'الهندسة المعمارية', 'الإحصاء والعلوم الاكتوارية']
+      },
+      tech_math: {
+        label: 'شعبة تقني رياضي',
+        subjects: [
+          { id: 'tech_genie', coef: 7 }, { id: 'math', coef: 6 }, { id: 'physics', coef: 6 },
+          { id: 'arabic', coef: 3 }, { id: 'french', coef: 2 }, { id: 'english', coef: 2 },
+          { id: 'islamic', coef: 2 }, { id: 'histgeo', coef: 2 }, { id: 'philo', coef: 2 }
+        ],
+        distribution: [
+          '• التكنولوجيا (معامل 7): 32% من وقتك',
+          '• الرياضيات (معامل 6) + الفيزياء (معامل 6): 46%',
+          '• العربية (3) + الفرنسية (2) + الإنجليزية (2): 12%',
+          '• الإسلامية (2) + التاريخ والجغرافيا (2) + الفلسفة (2): 10%'
+        ],
+        majorsHigh: ['المدرسة الوطنية المتعددة التقنيات (ENP)', 'المدرسة العليا للإعلام الآلي (ESI)', 'المدرسة العليا للذكاء الاصطناعي', 'هندسة البترول والغاز', 'المدرسة العليا للأشغال العمومية'],
+        majorsMid: ['الهندسة الكهربائية والإلكترونيك', 'الهندسة المدنية', 'الهندسة الميكانيكية', 'هندسة الطرائق', 'الطاقات المتجددة']
+      },
+      gestion: {
+        label: 'شعبة تسيير واقتصاد',
+        subjects: [
+          { id: 'compta', coef: 6 }, { id: 'eco', coef: 5 }, { id: 'math', coef: 5 },
+          { id: 'histgeo', coef: 4 }, { id: 'arabic', coef: 3 }, { id: 'droit', coef: 2 },
+          { id: 'french', coef: 2 }, { id: 'english', coef: 2 }, { id: 'islamic', coef: 2 }, { id: 'philo', coef: 2 }
+        ],
+        distribution: [
+          '• التسيير المحاسبي والمالي (معامل 6): 28% من وقتك',
+          '• الاقتصاد والمناجمنت (معامل 5) + الرياضيات (معامل 5): 38%',
+          '• التاريخ والجغرافيا (معامل 4) + القانون (معامل 2): 18%',
+          '• العربية (3) + اللغات (4) + الإسلامية والفلسفة (4): 16%'
+        ],
+        majorsHigh: ['المدرسة العليا للتجارة (ESC)', 'المدرسة العليا لإدارة الأعمال', 'المدرسة العليا للإحصاء والاقتصاد التطبيقي', 'المدرسة العليا للمناجمنت'],
+        majorsMid: ['العلوم الاقتصادية والمالية والمحاسبة', 'التسويق وإدارة الأعمال', 'المالية والبنوك', 'العلوم التجارية']
+      },
+      philo: {
+        label: 'شعبة آداب وفلسفة',
+        subjects: [
+          { id: 'philo', coef: 6 }, { id: 'arabic', coef: 6 }, { id: 'histgeo', coef: 4 },
+          { id: 'french', coef: 3 }, { id: 'english', coef: 3 }, { id: 'islamic', coef: 2 }, { id: 'math', coef: 2 }
+        ],
+        distribution: [
+          '• الفلسفة (معامل 6) + اللغة العربية (معامل 6): 50% من وقتك',
+          '• التاريخ والجغرافيا (معامل 4): 20% من وقتك',
+          '• الفرنسية (معامل 3) + الإنجليزية (معامل 3): 20%',
+          '• العلوم الإسلامية (معامل 2) + الرياضيات (معامل 2): 10%'
+        ],
+        majorsHigh: ['المدارس العليا للأساتذة (ENS) - فلسفة / أدب عربي / تاريخ', 'المدرسة العليا للعلوم السياسية', 'المدرسة العليا للصحافة وعلوم الإعلام'],
+        majorsMid: ['الحقوق والعلوم السياسية', 'علم النفس والأرطوفونيا', 'العلوم الإسلامية', 'علم الاجتماع والفلسفة']
+      },
+      langues: {
+        label: 'شعبة لغات أجنبية',
+        subjects: [
+          { id: 'arabic', coef: 5 }, { id: 'french', coef: 5 }, { id: 'english', coef: 5 },
+          { id: 'lang3', coef: 4 }, { id: 'philo', coef: 2 }, { id: 'histgeo', coef: 2 },
+          { id: 'islamic', coef: 2 }, { id: 'math', coef: 2 }
+        ],
+        distribution: [
+          '• اللغات الأساسية (عربية 5، فرنسية 5، إنجليزية 5): 55%',
+          '• اللغة الأجنبية الثالثة (معامل 4): 20% من وقتك',
+          '• الفلسفة (2) + التاريخ والجغرافيا (2): 15%',
+          '• العلوم الإسلامية (2) + الرياضيات (2): 10%'
+        ],
+        majorsHigh: ['المدارس العليا للأساتذة (ENS) - فرنسية / إنجليزية', 'معهد الترجمة الفورية', 'المدرسة العليا للصحافة وعلوم الإعلام'],
+        majorsMid: ['الترجمة واللغات الأجنبية', 'العلاقات الدولية والدبلوماسية', 'السياحة والفندقة', 'الحقوق']
+      }
+    };
+
+    const MAJORS_50 = [
+      'الطب البشري', 'الصيدلة', 'جراحة الأسنان', 'المدرسة الوطنية العليا للإعلام الآلي (ESI)', 'المدرسة الوطنية العليا للذكاء الاصطناعي (ENSIA)',
+      'المدرسة الوطنية المتعددة التقنيات (ENP)', 'المدرسة العليا للرياضيات (NHSM)', 'المدرسة العليا للتجارة (ESC)', 'هندسة البترول والغاز (بومرداس)', 'هندسة الطيران والفضاء (البليدة)',
+      'المدرسة العليا للبيوتكنولوجيا (قسنطينة)', 'المدرسة العليا لعلوم الغذاء (ENSA)', 'المدرسة العليا للأشغال العمومية', 'المدرسة العليا للري', 'المدرسة العليا للبحرية (بوسماعيل)',
+      'المدرسة العليا للأساتذة (ENS) - علوم', 'المدرسة العليا للأساتذة (ENS) - رياضيات', 'المدرسة العليا للأساتذة (ENS) - لغات وأدب', 'الطب البيطري', 'العلوم الفلاحية والغابات',
+      'الهندسة المعمارية والعمران', 'الهندسة المدنية', 'الهندسة الكهربائية والإلكترونيك', 'الهندسة الميكانيكية', 'هندسة الطرائق والكيمياء الصناعية',
+      'الاتصالات السلكية واللاسلكية', 'الأمن السيبراني والشبكات', 'البيولوجيا الجزيئية والخلوية', 'الميكروبيولوجيا التطبيقية', 'التغذية البشرية وعلم الحمية',
+      'الجيولوجيا والمناجم', 'الطاقات المتجددة', 'الفيزياء الطبية', 'الكيمياء الصيدلانية', 'الإحصاء والعلوم الاكتوارية',
+      'الرياضيات التطبيقية', 'الإعلام الآلي ونظم المعلومات', 'الروبوتيك والأتمتة الصناعية', 'العلوم البحرية والموارد الصيدية', 'علوم البيئة والمحيط',
+      'المدرسة العليا لإدارة الأعمال', 'العلوم الاقتصادية والمالية', 'المحاسبة والتدقيق', 'علم النفس العيادي', 'الأرطوفونيا',
+      'الترجمة واللغات الأجنبية', 'الحقوق والعلوم السياسية', 'العلوم الإسلامية', 'الإعلام والاتصال', 'التربية البدنية والرياضية'
+    ];
+
+    const FLASHCARDS_DATA = [
+      { cat: 'hist', label: 'التاريخ', q: 'متى اندلعت هجومات الشمال القسنطيني؟', a: '20 أوت 1955 بقيادة زيغود يوسف لفك الحصار عن الأوراس.' },
+      { cat: 'hist', label: 'التاريخ', q: 'ما هو تاريخ إنشاء حلف وارسو؟', a: '14 ماي 1955 رداً على انضمام ألمانيا الغربية لحلف الناتو.' },
+      { cat: 'islamic', label: 'العلوم الإسلامية', q: 'ما هي مصادر التشريع الإسلامي المتفق عليها؟', a: 'القرآن الكريم، السنة النبوية، الإجماع، والقياس.' },
+      { cat: 'islamic', label: 'العلوم الإسلامية', q: 'ما الفرق بين ربا الفضل وربا النسيئة؟', a: 'ربا الفضل هو الزيادة في البدل مع الفورية، أما ربا النسيئة فهو الزيادة مقابل التأجيل.' },
+      { cat: 'science', label: 'العلوم والتقني', q: 'ما هو دور إنزيم أمينو أسيل ARNt سنتتاز؟', a: 'تنشيط الأحماض الأمينية وربط كل حمض أميني بـ ARNt الخاص به باستهلاك ATP.' },
+      { cat: 'science', label: 'العلوم والتقني', q: 'ما هو قانون ثابت الزمن τ في الدارة RC و RL؟', a: 'في RC: τ = R × C ، وفي RL: τ = L / R.' },
+      { cat: 'philo', label: 'الفلسفة', q: 'من القائل: «إن الفلسفة تثير الشكوك ولا تقدم أجوبة حاسمة»؟', a: 'برتراند راسل (في مقالة قيمة الفلسفة وأهميتها).' },
+      { cat: 'philo', label: 'الفلسفة', q: 'من القائل: «أنا أفكر إذن أنا موجود»؟', a: 'رينيه ديكارت (في مقالة الشعور بالأنا).' }
+    ];
+
+    const STORE_ITEMS = [
+      { id: 't1', name: 'لقب: أسطورة البكالوريا', price: 150, val: 'أسطورة البكالوريا' },
+      { id: 't2', name: 'لقب: طبيب المستقبل', price: 200, val: 'طبيب المستقبل' },
+      { id: 't3', name: 'لقب: مهندس النخبة', price: 200, val: 'مهندس النخبة' },
+      { id: 't4', name: 'لقب: عبقري الشعبة', price: 300, val: 'عبقري الشعبة' },
+      { id: 't5', name: 'لقب: قاهر الصعاب', price: 120, val: 'قاهر الصعاب' },
+      { id: 't6', name: 'لقب: أسطورة سبايدي', price: 500, val: 'أسطورة سبايدي' },
+      { id: 't7', name: 'لقب: علامة كاملة 20/20', price: 800, val: 'علامة كاملة 20/20' },
+      { id: 't8', name: 'لقب: محارب الفجر', price: 250, val: 'محارب الفجر' }
+    ];
+
+    const ACHIEVEMENTS_LIST = [
+      { id: 'a1', title: 'البداية القوية', desc: 'أكمل أول ساعة دراسة بالمؤقت', reqHours: 1, reward: 100 },
+      { id: 'a2', title: 'مثابر الأسبوع', desc: 'اجمع 5 ساعات دراسة مسجلة', reqHours: 5, reward: 250 },
+      { id: 'a3', title: 'وحش التركيز', desc: 'اجمع 15 ساعة دراسة مسجلة', reqHours: 15, reward: 500 },
+      { id: 'a4', title: 'نخبة البكالوريا', desc: 'اجمع 30 ساعة دراسة مسجلة', reqHours: 30, reward: 1000 },
+      { id: 'a5', title: 'صانع المعجزات', desc: 'اجمع 60 ساعة دراسة مسجلة', reqHours: 60, reward: 2000 },
+      { id: 'a6', title: 'أسطورة الجزائر', desc: 'اجمع 100 ساعة دراسة مسجلة', reqHours: 100, reward: 5000 }
+    ];
+
+    let state = {
+      username: '',
+      stream: 'sciences',
+      points: 200,
+      targetAvg: 16.5,
+      bacYear: '1',
+      selectedTeachers: {},
+      totalMinutes: 0,
+      bannerIndex: 0,
+      equippedTitle: 'طالب بكالوريا طموح',
+      ownedItems: [],
+      memories: [],
+      tasks: [],
+      mistakes: [],
+      customLinks: {},
+      lastDailyClaim: ''
+    };
+
+    let selectedExamSub = 'science';
+    let currentArabicDocFilename = 'BAC_DZ_Document.pdf';
+    let timerTotalSec = 3600;
+    let timerRemainingSec = 3600;
+    let timerInterval = null;
+    let thunderMode = false;
+    let audioCtx = null;
+    let brownNoiseNode = null;
+    let currentFcList = [...FLASHCARDS_DATA];
+    let currentFcIdx = 0;
+    let isFcFlipped = false;
+
+    function getStreamSubjects() {
+      const cfg = STREAMS_CONFIG[state.stream] || STREAMS_CONFIG.sciences;
+      return cfg.subjects.map(item => ({
+        ...ALL_SUBJECTS[item.id],
+        coef: item.coef
+      }));
+    }
+
+    // ==================== AUTH & STORAGE ====================
+    function saveState() {
+      if (!state.username) return;
+      localStorage.setItem('dzbac_spaidy_' + state.username, JSON.stringify(state));
+      updateHeaderStats();
+    }
+
+    function loginUser() {
+      const u = document.getElementById('authUser').value.trim();
+      const s = document.getElementById('authStream').value;
+      const p = document.getElementById('authPass').value.trim();
+      if (!u) return alert('الرجاء إدخال اسم المستخدم');
+      const saved = localStorage.getItem('dzbac_spaidy_' + u);
+      if (saved) {
+        state = { ...state, ...JSON.parse(saved) };
+      } else {
+        state.username = u;
+        state.stream = s;
+        state.password = p;
+        Object.values(ALL_SUBJECTS).forEach(sub => state.selectedTeachers[sub.id] = sub.teachers[0]);
+      }
+      enterApp();
+    }
+
+    function quickDemoLogin() {
+      document.getElementById('authUser').value = 'Spaidy';
+      document.getElementById('authPass').value = '123456';
+      loginUser();
+    }
+
+    function switchStream(newStream) {
+      state.stream = newStream;
+      const subs = getStreamSubjects();
+      selectedExamSub = subs[0].id;
+      saveState();
+      initAllViews();
+    }
+
+    function enterApp() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appContainer').classList.remove('hidden');
+      document.getElementById('headerStreamSwitcher').value = state.stream;
+      const subs = getStreamSubjects();
+      selectedExamSub = subs[0].id;
+      saveState();
+      updateHeaderStats();
+      updateLiveBacCountdown();
+      initAllViews();
+    }
+
+    function logoutUser() { location.reload(); }
+
+    function getRankName(hours) {
+      if (hours >= 60) return 'رتبة: أسطورة البكالوريا';
+      if (hours >= 30) return 'رتبة: نخبة الشعبة';
+      if (hours >= 15) return 'رتبة: متميز';
+      if (hours >= 5) return 'رتبة: مجتهد';
+      return 'رتبة: مبتدئ';
+    }
+
+    function updateHeaderStats() {
+      const hrs = state.totalMinutes / 60;
+      const cfg = STREAMS_CONFIG[state.stream] || STREAMS_CONFIG.sciences;
+      document.getElementById('pointsDisplay').textContent = state.points;
+      document.getElementById('storePoints').textContent = state.points;
+      document.getElementById('userBadge').textContent = state.equippedTitle;
+      document.getElementById('userRankBadge').textContent = getRankName(hrs);
+      document.getElementById('headerSubtitle').textContent = `مرحباً ${state.username} — ${cfg.label} | التخصص: ${MAJORS_50[state.bannerIndex]}`;
+      document.getElementById('heroStreamTag').textContent = `دورة جوان 2027 — ${cfg.label}`;
+      document.getElementById('totalStudiedHours').textContent = hrs.toFixed(1);
+      document.getElementById('profileName').textContent = state.username;
+      document.getElementById('profileEquippedTitle').textContent = state.equippedTitle;
+      document.getElementById('profileBannerName').textContent = MAJORS_50[state.bannerIndex];
+      document.getElementById('profileTargetAvg').textContent = Number(state.targetAvg).toFixed(2);
+      document.getElementById('profileHours').textContent = hrs.toFixed(1);
+
+      // Update stream labels across sub-views
+      document.getElementById('goalStreamLabel').textContent = cfg.label;
+      document.getElementById('calcStreamLabel').textContent = cfg.label;
+      document.getElementById('teachersStreamLabel').textContent = cfg.label;
+      document.getElementById('examsStreamLabel').textContent = cfg.label;
+    }
+
+    function claimDailyReward() {
+      const today = new Date().toDateString();
+      if (state.lastDailyClaim === today) return alert('لقد استلمت مكافأتك اليومية بالفعل! عد غداً.');
+      state.points += 100;
+      state.lastDailyClaim = today;
+      saveState();
+      alert('تمت إضافة +100 نقطة مكافأة الدخول اليومي!');
+    }
+
+    // ==================== NAVIGATION ====================
+    function openView(viewId) {
+      document.getElementById('homeHub').classList.add('hidden');
+      document.querySelectorAll('.sub-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+      document.getElementById('backBar').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      document.querySelectorAll('.sub-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('backBar').classList.add('hidden');
+      document.getElementById('homeHub').classList.remove('hidden');
+    }
+
+    function initAllViews() {
+      document.getElementById('targetAvgRange').value = state.targetAvg;
+      updateGoalUI();
+      initCalcInputs();
+      renderTeachers();
+      renderExamTabs();
+      renderExamSubjectContent();
+      populateMistakeSubjects();
+      renderFlashcard();
+      renderMistakes();
+      renderMemories();
+      renderAchievements();
+      renderStore();
+      renderBanners();
+      if (state.tasks && state.tasks.length) renderTasks();
+    }
+
+    // ==================== 1. GOAL & MAJORS ====================
+    function getMajorsForScore(val) {
+      const cfg = STREAMS_CONFIG[state.stream] || STREAMS_CONFIG.sciences;
+      if (val >= 16.5) return cfg.majorsHigh;
+      if (val >= 13.5) return cfg.majorsMid;
+      if (val >= 10) return ['التخصصات الجامعية المتاحة في نظام LMD (ليسانس - ماستر - دكتوراه) حسب ولايتك'];
+      return ['تحتاج إلى 10.00 على الأقل للنجاح في البكالوريا'];
+    }
+
+    function updateGoalUI() {
+      const val = parseFloat(document.getElementById('targetAvgRange').value);
+      state.targetAvg = val;
+      document.getElementById('targetAvgVal').textContent = val.toFixed(2);
+      const cfg = STREAMS_CONFIG[state.stream] || STREAMS_CONFIG.sciences;
+      document.getElementById('goalDistributionList').innerHTML = cfg.distribution.map(line => `<li>${line}</li>`).join('');
+      const list = getMajorsForScore(val);
+      document.getElementById('majorsByAvg').innerHTML = list.map(m => `<span class="text-xs px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-200 font-bold">${m}</span>`).join('');
+      saveState();
+    }
+
+    // ==================== 2. BAC AVERAGE CALCULATOR ====================
+    function initCalcInputs() {
+      const subs = getStreamSubjects();
+      const items = [
+        ...subs.map(s => ({ id: s.id, name: s.name, coef: s.coef, def: 15 })),
+        { id: 'sport', name: 'التربية البدنية', coef: 1, def: 17 }
+      ];
+      document.getElementById('calcInputsGrid').innerHTML = items.map(it => `
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/25">
+          <label class="text-xs text-slate-300 font-bold block mb-1">${it.name} <span class="text-emerald-400">(×${it.coef})</span></label>
+          <input type="number" min="0" max="20" step="0.25" value="${it.def}" data-coef="${it.coef}" oninput="computeBacAvg()" class="calc-grade w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-sm text-white font-bold" />
+        </div>
+      `).join('');
+      computeBacAvg();
+    }
+
+    function computeBacAvg() {
+      const inputs = document.querySelectorAll('.calc-grade');
+      let sum = 0, totalCoef = 0;
+      inputs.forEach(inp => {
+        const g = Math.max(0, Math.min(20, parseFloat(inp.value) || 0));
+        const c = parseInt(inp.dataset.coef, 10);
+        sum += g * c;
+        totalCoef += c;
+      });
+      const avg = sum / totalCoef;
+      document.getElementById('calculatedAvg').textContent = avg.toFixed(2);
+      let mention = 'راسب';
+      if (avg >= 18) mention = 'امتياز (تهنئة لجنة الامتحان)';
+      else if (avg >= 16) mention = 'جيد جداً';
+      else if (avg >= 14) mention = 'جيد';
+      else if (avg >= 12) mention = 'قريب من الجيد';
+      else if (avg >= 10) mention = 'مقبول (ناجح)';
+      document.getElementById('calculatedMention').textContent = 'التقدير: ' + mention;
+      document.getElementById('calcMajorsList').innerHTML = getMajorsForScore(avg).map(m => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold">${m}</span>`).join('');
+    }
+
+    // ==================== 3. TEACHERS ====================
+    function toggleRepeaterBox() {
+      const v = document.getElementById('bacYearSelect').value;
+      state.bacYear = v;
+      document.getElementById('repeaterBox').classList.toggle('hidden', v === '1');
+      saveState();
+    }
+
+    function previewTranscript(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('transcriptPreview');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderTeachers() {
+      const subs = getStreamSubjects();
+      document.getElementById('weakSubjectsCheckboxes').innerHTML = subs.map(s => `
+        <label class="flex items-center gap-1"><input type="checkbox" value="${s.name}" class="weak-sub"> ${s.name}</label>
+      `).join('');
+
+      document.getElementById('teachersGrid').innerHTML = subs.map(s => `
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-sm text-white">${s.name}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">معامل ${s.coef}</span>
+          </div>
+          <select id="teach_${s.id}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-cyan-200">
+            ${s.teachers.map(t => `<option value="${t}" ${state.selectedTeachers[s.id] === t ? 'selected' : ''}>${t}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function saveTeachers() {
+      getStreamSubjects().forEach(s => {
+        const el = document.getElementById('teach_' + s.id);
+        if (el) state.selectedTeachers[s.id] = el.value;
+      });
+      saveState();
+      alert('تم حفظ قائمة أساتذتك المفضلين بنجاح!');
+    }
+
+    // ==================== 4. PLANNER & 30-DAY SPRINT ====================
+    function generateDailyPlan() {
+      const dayType = document.getElementById('dayType').value;
+      const outStart = document.getElementById('outStart').value;
+      const outEnd = document.getElementById('outEnd').value;
+      const fatigue = document.getElementById('fatigueLevel').value;
+      const subs = getStreamSubjects();
+
+      let slots = dayType === 'free'
+        ? ['08:30 - 10:30', '10:45 - 12:30', '14:30 - 16:30', '17:00 - 18:30', '20:30 - 22:00']
+        : [`قبل الخروج (06:30 - ${outStart})`, `بعد العودة (${outEnd} + 1سا راحة)`, 'الفترة المسائية (20:30 - 22:30)'];
+      if (fatigue === 'high') slots = slots.slice(0, 2);
+
+      const chosenSubs = subs.slice(0, slots.length);
+      state.tasks = chosenSubs.map((s, idx) => {
+        const lesson = s.lessons[Math.floor(Math.random() * s.lessons.length)];
+        const teacher = state.selectedTeachers[s.id] || s.teachers[0];
+        return { id: Date.now() + idx, time: slots[idx], subject: s.name, teacher, lesson, done: false, skippedToSummary: false };
+      });
+      saveState();
+      renderTasks();
+    }
+
+    function renderTasks() {
+      document.getElementById('dailyTasksList').innerHTML = state.tasks.map((t, i) => `
+        <div class="p-4 rounded-xl bg-slate-900/90 border ${t.done ? 'border-emerald-400/60 opacity-80' : 'border-cyan-500/30'} flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold">${t.time}</span>
+            <h4 class="font-bold text-sm text-white mt-1 ${t.done ? 'line-through text-emerald-300' : ''}">
+              ${t.subject} — ${t.skippedToSummary ? 'ملخص وحل تمارين بكالوريا: ' : 'درس: '}${t.lesson}
+            </h4>
+            <p class="text-xs text-cyan-300 mt-0.5">مع الأستاذ: ${t.teacher}</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${!t.skippedToSummary && !t.done ? `<button onclick="skipTaskToSummary(${i})" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs font-bold">فاهم الدرس (Skip → ملخص)</button>` : ''}
+            <button onclick="toggleTaskDone(${i})" class="px-3 py-1.5 rounded-lg ${t.done ? 'bg-emerald-500 text-slate-950' : 'bg-cyan-500/20 border border-cyan-400 text-cyan-200'} text-xs font-bold">
+              ${t.done ? 'تم الإنجاز ✓' : 'تحديد كمنجز'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function skipTaskToSummary(idx) { state.tasks[idx].skippedToSummary = true; saveState(); renderTasks(); }
+    function toggleTaskDone(idx) {
+      state.tasks[idx].done = !state.tasks[idx].done;
+      if (state.tasks[idx].done) state.points += 25;
+      saveState(); renderTasks();
+    }
+
+    function generate30DaySprint() {
+      const box = document.getElementById('sprint30Box');
+      box.classList.remove('hidden');
+      const subs = getStreamSubjects();
+      const days = Array.from({ length: 30 }, (_, i) => {
+        const day = i + 1;
+        if (day % 7 === 0) return `اليوم ${day}: امتحان بكالوريا تجريبي (Bac Blanc) في المواد الأساسية`;
+        const sub = subs[i % subs.length];
+        const lesson = sub.lessons[Math.floor(i / subs.length) % sub.lessons.length];
+        return `اليوم ${day}: ${sub.name} — ${lesson}`;
+      });
+      document.getElementById('sprint30Grid').innerHTML = days.map(d => `
+        <div class="p-2.5 rounded-xl bg-slate-900 border border-rose-500/25 text-xs text-slate-200">${d}</div>
+      `).join('');
+    }
+
+    // ==================== 5. LIQUID TIMER & THUNDER MODE ====================
+    function toggleThunderMode() {
+      thunderMode = !thunderMode;
+      const btn = document.getElementById('thunderBtn');
+      btn.textContent = thunderMode ? 'وضع ليلة الرعد (2X نقاط): مفعّل ⚡' : 'وضع ليلة الرعد (2X نقاط): مغلق';
+      btn.classList.toggle('bg-amber-500/25', thunderMode);
+    }
+
+    function toggleFocusSound() {
+      const btn = document.getElementById('soundBtn');
+      if (brownNoiseNode) {
+        brownNoiseNode.disconnect();
+        brownNoiseNode = null;
+        btn.textContent = 'تشغيل ضوضاء التركيز الهادئة (Brown Noise)';
+        return;
+      }
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 4096;
+      let lastOut = 0.0;
+      brownNoiseNode = audioCtx.createScriptProcessor(bufferSize, 1, 1);
+      brownNoiseNode.onaudioprocess = e => {
+        const output = e.outputBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.12;
+        }
+      };
+      brownNoiseNode.connect(audioCtx.destination);
+      btn.textContent = 'إيقاف صوت التركيز 🔇';
+    }
+
+    function setTimerMinutes(mins) {
+      pauseLiquidTimer();
+      timerTotalSec = mins * 60;
+      timerRemainingSec = timerTotalSec;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerRemainingSec / 60).toString().padStart(2, '0');
+      const s = (timerRemainingSec % 60).toString().padStart(2, '0');
+      document.getElementById('timerClock').textContent = `${m}:${s}`;
+      const pctEmpty = ((timerTotalSec - timerRemainingSec) / timerTotalSec) * 100;
+      document.getElementById('liquidWave').style.top = `${pctEmpty}%`;
+    }
+
+    function startLiquidTimer() {
+      if (timerInterval) return;
+      document.getElementById('timerStatus').textContent = thunderMode ? 'جلسة رعد نشطة (2X)...' : 'جلسة تركيز نشطة...';
+      timerInterval = setInterval(() => {
+        if (timerRemainingSec > 0) {
+          timerRemainingSec--;
+          if (timerRemainingSec % 60 === 0) {
+            state.totalMinutes += 1;
+            state.points += thunderMode ? 4 : 2;
+            saveState();
+          }
+          updateTimerDisplay();
+        } else {
+          pauseLiquidTimer();
+          document.getElementById('timerStatus').textContent = 'أحسنت! اكتملت الجلسة';
+          state.points += thunderMode ? 100 : 50;
+          saveState();
+          alert('مبارك! أنهيت جلسة التركيز بنجاح!');
+        }
+      }, 1000);
+    }
+
+    function pauseLiquidTimer() { clearInterval(timerInterval); timerInterval = null; document.getElementById('timerStatus').textContent = 'متوقف مؤقتاً'; }
+    function resetLiquidTimer() { pauseLiquidTimer(); timerRemainingSec = timerTotalSec; updateTimerDisplay(); document.getElementById('timerStatus').textContent = 'جاهز للتركيز'; }
+
+    window.addEventListener('deviceorientation', e => {
+      if (e.gamma !== null) {
+        const tilt = Math.max(-25, Math.min(25, e.gamma));
+        document.getElementById('liquidWave').style.marginLeft = `${tilt}px`;
+      }
+    });
+    document.getElementById('liquidSphere')?.addEventListener('mousemove', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const offset = ((e.clientX - rect.left) / rect.width - 0.5) * 40;
+      document.getElementById('liquidWave').style.marginLeft = `${offset}px`;
+    });
+
+    // ==================== 6. BAC EXAMS & DIRECT EDDIRASA SEARCH ====================
+    function getDirectEddirasaSearchUrl(sub, year) {
+      const streamCfg = STREAMS_CONFIG[state.stream] || STREAMS_CONFIG.sciences;
+      const q = encodeURIComponent(`موضوع وحل بكالوريا ${year} ${sub.searchQuery} ${streamCfg.label}`);
+      return `https://eddirasa.com/?s=${q}`;
+    }
+
+    function renderExamTabs() {
+      const subs = getStreamSubjects();
+      if (!subs.find(s => s.id === selectedExamSub)) selectedExamSub = subs[0].id;
+      document.getElementById('examSubjectTabs').innerHTML = subs.map(s => `
+        <button onclick="selectExamSub('${s.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${selectedExamSub === s.id ? 'bg-cyan-500/25 border-cyan-400 text-white shadow-[0_0_12px_rgba(0,229,255,0.35)]' : 'bg-slate-900/80 border-slate-700 text-slate-400 hover:text-white'}">
+          ${s.name}
+        </button>
+      `).join('');
+    }
+
+    function selectExamSub(id) { selectedExamSub = id; renderExamTabs(); renderExamSubjectContent(); }
+
+    function renderExamSubjectContent() {
+      const subs = getStreamSubjects();
+      const sub = subs.find(s => s.id === selectedExamSub) || subs[0];
+      const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008];
+      const savedLinks = state.customLinks[sub.id] || [];
+
+      document.getElementById('examSubjectContent').innerHTML = `
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-cyan-300">ملخصات ${sub.name} الشاملة</h3>
+            <span class="text-xs px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-200 font-bold">معامل ${sub.coef}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${sub.lessons.map(l => `<div class="text-xs text-slate-300 bg-slate-950/70 px-3 py-1.5 rounded-lg border border-slate-800">• ${l}</div>`).join('')}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="openArabicDoc('summary')" class="btn-cyber px-4 py-2 rounded-xl text-xs font-bold">قراءة وتحميل الملخص PDF عربي</button>
+            <a href="https://eddirasa.com/ens-sec/3as/bac-solutions/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 text-xs font-bold hover:bg-rose-500/30">فهرس البكالوريا الكامل (eddirasa)</a>
+          </div>
+          <div class="pt-2 border-t border-slate-800">
+            <p class="text-[11px] text-slate-400 mb-1.5">احفظ أي رابط PDF وجدته للمراجعة السريعة لاحقاً:</p>
+            <div class="flex gap-2">
+              <input id="customPdfInput" type="url" placeholder="https://eddirasa.com/..." class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-white" />
+              <button onclick="saveCustomPdfLink()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-bold">حفظ</button>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2">
+              ${savedLinks.map((lnk, idx) => `<a href="${lnk}" target="_blank" class="text-[11px] px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 underline">رابط محفوظ #${idx + 1}</a>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-rose-500/30">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-black text-rose-300">المواضيع والحلول النموذجية (2008 - 2026)</h3>
+            <button onclick="openArabicDoc('exam', 2025)" class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-bold">نموذج محلول PDF عربي</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[360px] overflow-y-auto pl-1">
+            ${years.map(y => `
+              <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-white">بكالوريا ${y}</span>
+                <div class="flex gap-1.5 flex-wrap justify-end">
+                  <button onclick="openArabicDoc('exam', ${y})" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold">نموذج PDF</button>
+                  <a href="${getDirectEddirasaSearchUrl(sub, y)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-400 text-rose-200 text-[11px] font-bold hover:bg-rose-500/40">الموضوع + الحل (eddirasa)</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCustomPdfLink() {
+      const inp = document.getElementById('customPdfInput');
+      const url = inp.value.trim();
+      if (!url) return;
+      if (!state.customLinks[selectedExamSub]) state.customLinks[selectedExamSub] = [];
+      state.customLinks[selectedExamSub].push(url);
+      inp.value = '';
+      saveState();
+      renderExamSubjectContent();
+    }
+
+    function openArabicDoc(type, year = 2025) {
+      const subs = getStreamSubjects();
+      const sub = subs.find(s => s.id === selectedExamSub) || subs[0];
+      const box = document.getElementById('arabicDocBox');
+      const paper = document.getElementById('arabicPaperRender');
+      const titleEl = document.getElementById('arabicDocTitle');
+
+      if (type === 'summary') {
+        titleEl.textContent = `ملخص ${sub.name} — جاهز للتحميل بصيغة PDF عربية`;
+        currentArabicDocFilename = `ملخص_${sub.name}_BAC_DZ.pdf`;
+        paper.innerHTML = sub.summaryHtml;
+      } else {
+        titleEl.textContent = `موضوع والحل النموذجي لبكالوريا ${year} — ${sub.name}`;
+        currentArabicDocFilename = `بكالوريا_${year}_${sub.name}_مع_الحل.pdf`;
+        paper.innerHTML = `<div style="text-align:left;font-size:12px;color:#64748b;">دورة جوان ${year} — مرجع المنهاج الرسمي الجزائري</div>` + sub.sampleExamHtml;
+      }
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function downloadCurrentArabicPdf() {
+      const element = document.getElementById('arabicPaperRender');
+      const opt = {
+        margin: 10,
+        filename: currentArabicDocFilename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function openLocalPdf(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('pdfViewerTitle').textContent = file.name;
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfViewerBox').classList.remove('hidden');
+    }
+
+    // ==================== 7. FLASHCARDS ====================
+    function filterFlashcards(cat) {
+      currentFcList = cat === 'all' ? [...FLASHCARDS_DATA] : FLASHCARDS_DATA.filter(x => x.cat === cat);
+      currentFcIdx = 0;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const item = currentFcList[currentFcIdx % currentFcList.length];
+      document.getElementById('fcCategory').textContent = item.label;
+      document.getElementById('fcText').textContent = isFcFlipped ? item.a : item.q;
+    }
+
+    function flipCard() { isFcFlipped = !isFcFlipped; renderFlashcard(); }
+
+    function nextFlashcard(mastered) {
+      if (mastered) { state.points += 10; saveState(); }
+      currentFcIdx++;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    // ==================== 8. MISTAKE NOTEBOOK ====================
+    function populateMistakeSubjects() {
+      const subs = getStreamSubjects();
+      document.getElementById('mistakeSub').innerHTML = subs.map(s => `<option>${s.name}</option>`).join('');
+    }
+
+    function addMistake() {
+      const sub = document.getElementById('mistakeSub').value;
+      const txt = document.getElementById('mistakeText').value.trim();
+      if (!txt) return;
+      state.mistakes.unshift({ sub, txt, date: new Date().toLocaleDateString('ar-DZ') });
+      document.getElementById('mistakeText').value = '';
+      saveState();
+      renderMistakes();
+    }
+
+    function removeMistake(idx) { state.mistakes.splice(idx, 1); saveState(); renderMistakes(); }
+
+    function renderMistakes() {
+      const list = document.getElementById('mistakesList');
+      if (!state.mistakes.length) {
+        list.innerHTML = '<p class="text-xs text-slate-400">دفترك فارغ حالياً. أضف أول فكرة أو خطأ تعلمته اليوم!</p>';
+        return;
+      }
+      list.innerHTML = state.mistakes.map((m, i) => `
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-orange-500/30 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 font-bold">${m.sub} • ${m.date}</span>
+            <p class="text-xs sm:text-sm text-white mt-1">${m.txt}</p>
+          </div>
+          <button onclick="removeMistake(${i})" class="text-xs text-rose-400 hover:underline">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 9. MEMORY CAPSULE ====================
+    function addMemoryPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const caption = document.getElementById('memoryCaption').value.trim() || 'إنجاز دراسي يومي';
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const unlockDate = Date.now() + 30 * 24 * 60 * 60 * 1000;
+        state.memories.unshift({ img: ev.target.result, caption, date: new Date().toLocaleDateString('ar-DZ'), unlockDate });
+        state.points += 30;
+        document.getElementById('memoryCaption').value = '';
+        saveState();
+        renderMemories();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderMemories() {
+      const grid = document.getElementById('memoryGrid');
+      if (!state.memories.length) {
+        grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full">لم تلتقط أي ذكرى بعد. ابدأ بتوثيق يومك الدراسي الأول!</p>';
+        return;
+      }
+      grid.innerHTML = state.memories.map(m => {
+        const locked = Date.now() < m.unlockDate;
+        const daysLeft = Math.ceil((m.unlockDate - Date.now()) / (1000 * 60 * 60 * 24));
+        return `
+          <div class="rounded-2xl overflow-hidden bg-slate-900 border border-sky-500/30 relative">
+            <img src="${m.img}" class="w-full h-44 object-cover ${locked ? 'blur-md brightness-50' : ''}" />
+            <div class="p-3">
+              <p class="text-xs font-bold text-white">${m.caption}</p>
+              <p class="text-[11px] text-sky-300 mt-1">${locked ? `مقفلة في الكبسولة — تُفتح بعد ${daysLeft} يوماً` : `مفتوحة (${m.date})`}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 10. ACHIEVEMENTS ====================
+    function renderAchievements() {
+      const hrs = state.totalMinutes / 60;
+      document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENTS_LIST.map(a => {
+        const unlocked = hrs >= a.reqHours;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900/90 border ${unlocked ? 'border-amber-400 shadow-[0_0_15px_rgba(255,190,11,0.2)]' : 'border-slate-800 opacity-65'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-white">${a.title}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">+${a.reward} نقطة</span>
+            </div>
+            <p class="text-xs text-slate-400">${a.desc}</p>
+            <p class="text-[11px] mt-2 font-bold ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">${unlocked ? 'مفتوح ✓' : `المتبقي: ${(a.reqHours - hrs).toFixed(1)} ساعة`}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 11. STORE ====================
+    function renderStore() {
+      document.getElementById('storeGrid').innerHTML = STORE_ITEMS.map(item => {
+        const owned = state.ownedItems.includes(item.id);
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-rose-500/30 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">لقب خاص</span>
+              <h4 class="font-bold text-sm text-white mt-2">${item.name}</h4>
+            </div>
+            <button onclick="buyStoreItem('${item.id}')" class="w-full py-2 rounded-xl text-xs font-bold ${owned ? 'bg-emerald-500/20 border border-emerald-400 text-emerald-300' : 'btn-cyber'}">
+              ${owned ? 'تجهيز اللقب ✓' : `شراء (${item.price} نقطة)`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyStoreItem(id) {
+      const item = STORE_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (state.ownedItems.includes(id)) { state.equippedTitle = item.val; saveState(); return alert('تم تجهيز اللقب على ملفك الشخصي!'); }
+      if (state.points < item.price) return alert('نقاطك غير كافية! ادرس أكثر لجمع النقاط.');
+      state.points -= item.price;
+      state.ownedItems.push(id);
+      state.equippedTitle = item.val;
+      saveState(); renderStore();
+      alert('مبارك! تم شراء وتجهيز اللقب بنجاح.');
+    }
+
+    // ==================== 12. PROFILE & 50 BANNERS ====================
+    function renderBanners() {
+      const q = (document.getElementById('bannerSearch')?.value || '').trim();
+      const gradients = [
+        'from-cyan-600/40 to-blue-900/60 border-cyan-400',
+        'from-rose-600/40 to-purple-900/60 border-rose-400',
+        'from-emerald-600/40 to-teal-900/60 border-emerald-400',
+        'from-amber-600/40 to-rose-900/60 border-amber-400'
+      ];
+      document.getElementById('bannersGrid').innerHTML = MAJORS_50.map((m, idx) => {
+        if (q && !m.includes(q)) return '';
+        const active = state.bannerIndex === idx;
+        return `
+          <button onclick="selectBanner(${idx})" class="p-3.5 rounded-xl bg-gradient-to-br ${gradients[idx % 4]} border ${active ? 'ring-2 ring-white scale-[1.02]' : 'opacity-85 hover:opacity-100'} text-right transition">
+            <span class="text-[10px] text-white/70 block">بانر #${idx + 1}</span>
+            <span class="text-xs font-extrabold text-white mt-0.5 block">${m}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBanner(idx) { state.bannerIndex = idx; saveState(); renderBanners(); }
+  </script>
+</body>
+</html>
